@@ -1,0 +1,18 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Chai Stall ? a little cup of comfort</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <main class="container">
+    <header class="top"><a class="brand" href="/">? <span>CHAI STALL</span></a><span class="tag">BREWED WITH LOVE</span></header>
+    <section class="hero"><div><p class="eyebrow">YOUR DAILY CUP OF COMFORT</p><h1>Good days start<br>with <em>chai.</em></h1><p class="intro">A little warmth, a little spice, and a whole lot of comfort. Find your favourite cup below.</p><a class="button" href="#menu">Explore the menu <span>?</span></a></div><div class="hero-art" aria-hidden="true"><span class="steam">?</span><span class="cup">?</span><span class="art-label">A CUP OF HAPPY</span></div></section>
+    {% with messages = get_flashed_messages(with_categories=true) %}{% for category, message in messages %}<div class="notice {{ category }}" role="status">{{ message }}</div>{% endfor %}{% endwith %}
+    {% if db_error %}<div class="notice error" role="alert">Our menu is taking a moment to brew. Please try again shortly.</div>{% endif %}
+    <section id="menu" class="section"><div class="section-heading"><div><p class="eyebrow">SOMETHING FOR EVERY MOOD</p><h2>Our chai menu<span>.</span></h2></div><p>Made for slow sips &amp; good conversations.</p></div><div class="menu-grid">{% for item in menu %}<article class="menu-card"><div class="card-icon">?</div><div><h3>{{ item.name }}</h3><p>Freshly brewed, just for you.</p></div><strong>?{{ '%.2f'|format(item.price) }}</strong></article>{% endfor %}</div></section>
+    <section class="bottom"><div class="order-panel"><p class="eyebrow">FRESHLY BREWED FOR YOU</p><h2>Place an order<span>.</span></h2><p>Tell us what you?re in the mood for.</p><form method="post" action="{{ url_for('place_order') }}"><label for="customer_name">Your name</label><input id="customer_name" name="customer_name" maxlength="100" required placeholder="What should we call you?"><label for="menu_item_id">Choose your chai</label><select id="menu_item_id" name="menu_item_id" required {% if not menu %}disabled{% endif %}><option value="">Select a chai</option>{% for item in menu %}<option value="{{ item.id }}">{{ item.name }} ? ?{{ '%.2f'|format(item.price) }}</option>{% endfor %}</select><label for="quantity">Quantity</label><input id="quantity" name="quantity" type="number" min="1" max="100" value="1" required><button class="button" type="submit" {% if not menu %}disabled{% endif %}>Place order <span>?</span></button></form></div><div class="orders-panel"><p class="eyebrow">THE CHAI LINEUP</p><h2>Recent orders<span>.</span></h2><p>Good chai is better shared.</p><div class="orders">{% for order in orders %}<div class="order-row"><div><strong>{{ order.customer_name }}</strong><small>{{ order.quantity }} ? {{ order.name }}</small></div><b>?{{ '%.2f'|format(order.total) }}</b></div>{% else %}<div class="empty">No orders yet. Be the first to put the kettle on!</div>{% endfor %}</div></div></section>
+    <footer><span>? &nbsp; CHAI STALL</span><span>Made for chai lovers, everywhere.</span></footer>
+  </main>
+</body></html>

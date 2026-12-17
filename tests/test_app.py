@@ -46,7 +46,7 @@ class ChaiStallTests(unittest.TestCase):
         chai._initialized = False
         self.assertTrue(chai.initialize_db())
         cursor = connect.return_value.cursor.return_value.__enter__.return_value
-        self.assertEqual([item[0] for item in cursor.executemany.call_args.args[1]], ["Masala Chai", "Ginger Chai", "Elaichi Chai"])
+        self.assertEqual([item[0] for item in cursor.executemany.call_args.args[1]], ["Masala Chai", "Ginger Chai", "Elaichi Chai", "Chocolate Chai"])
 
 
 if __name__ == "__main__":

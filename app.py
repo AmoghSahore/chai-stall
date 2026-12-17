@@ -10,7 +10,12 @@ from psycopg2.extras import RealDictCursor
 app = Flask(__name__)
 app.secret_key = os.environ.get("SECRET_KEY", "chai-stall-local-development")
 
-MENU = [("Masala Chai", Decimal("30.00")), ("Ginger Chai", Decimal("25.00")), ("Elaichi Chai", Decimal("35.00"))]
+MENU = [
+    ("Masala Chai", Decimal("30.00")),
+    ("Ginger Chai", Decimal("25.00")),
+    ("Elaichi Chai", Decimal("35.00")),
+    ("Chocolate Chai", Decimal("45.00"))
+]
 _initialized = False
 
 

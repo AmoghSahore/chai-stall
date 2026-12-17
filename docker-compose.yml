@@ -1,0 +1,41 @@
+cat > docker-compose.yml <<'EOF'
+services:
+  app:
+    image: chai-stall:v1
+    ports:
+      - "5000:5000"
+    environment:
+      DB_HOST: db
+      DB_PORT: "5432"
+      DB_NAME: chaistall
+      DB_USER: postgres
+      DB_PASSWORD: demo_password
+    depends_on:
+      db:
+        condition: service_healthy
+    networks:
+      - chai-network
+
+  db:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_DB: chaistall
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: demo_password
+    volumes:
+      - postgres-data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres -d chaistall"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+    networks:
+      - chai-network
+
+networks:
+  chai-network:
+    driver: bridge
+
+volumes:
+  postgres-data:
+EOF
